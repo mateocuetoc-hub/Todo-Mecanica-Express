@@ -1,9 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Genera HTML, CSS y JavaScript para publicarlos en un alojamiento estático.
+  output: "export",
   turbopack: {
     rules: {
       "*.css": {

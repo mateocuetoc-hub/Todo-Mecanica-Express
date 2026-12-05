@@ -1,36 +1,19 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sitio público de Todo Mecánica Express
 
-## Getting Started
+Desde `web/`, instala las dependencias con `npm ci` y corre `npm run dev`.
 
-First, run the development server:
+## Contacto
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Cuando el taller confirme su número público, crea `web/.env.local` y define
+`NEXT_PUBLIC_WHATSAPP_NUMBER` con el código 56 y los nueve dígitos del número,
+sin signos ni espacios. Reinicia `npm run dev` o recompila si el sitio ya se exportó.
+Si el número falta, el sitio lleva al perfil de Instagram del taller.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+La portada usa una ilustración de referencia en `src/app/portada.webp`. Puede
+reemplazarse por una foto autorizada del taller; actualiza el texto de la figura.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Verificar y publicar
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Ejecuta `npm run lint` y `npm run build`. La carpeta `web/out/` contiene el sitio
+estático que se sirve desde el alojamiento. Para revisar ese resultado localmente,
+corre `python3 -m http.server 3000 --directory out` desde `web/`.
