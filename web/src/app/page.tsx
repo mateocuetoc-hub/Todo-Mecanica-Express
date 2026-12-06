@@ -1,3 +1,7 @@
+import Image from "next/image";
+import logoTaller from "./logo-taller.png";
+import fondoTaller from "./fondo-taller.webp";
+
 const instagram = "https://www.instagram.com/todomecanicaexpress/";
 const address = "Camino vecinal, parcela 10, Barrancas, San Felipe, Valparaíso";
 const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
@@ -46,35 +50,147 @@ export default function Home() {
     <>
       <a className="skip-link" href="#contenido">Ir al contenido</a>
       <header className="site-header" id="inicio">
-        <div className="shell header-inner">
-          <a className="wordmark" href="#inicio">Todo Mecánica <strong>Express</strong></a>
-          <nav aria-label="Navegación principal">
-            <a href="#consultas">Consultas</a>
-            <a href="#ubicacion">Ubicación</a>
-          </nav>
-          <a className="header-contact" href={contactLink()} target="_blank" rel="noopener noreferrer">
+        <nav className="shell tme-menu" aria-label="Navegación principal">
+          <a href="#consultas">Consultas</a>
+          <a href="#ubicacion">Ubicación</a>
+          <a
+            className="header-contact"
+            href={contactLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             {whatsappReady ? "WhatsApp" : "Contacto"} <Arrow diagonal />
           </a>
-        </div>
+        </nav>
       </header>
 
       <main id="contenido">
-        <section className="hero shell" aria-labelledby="portada-titulo">
-          <div className="hero-copy">
-            <p className="eyebrow"><span /> Barrancas, San Felipe</p>
-            <h1 id="portada-titulo">Tu taller mecánico <em>en San Felipe.</em></h1>
-            <p className="hero-description">Cuéntanos qué necesita tu vehículo y coordina tu visita directamente con Todo Mecánica Express.</p>
-            <div className="button-row">
-              <a className="button primary" href={contactLink()} target="_blank" rel="noopener noreferrer">
-                {contactLabel} <Arrow diagonal />
-              </a>
-              <a className="button secondary" href="#consultas">Ver cómo consultar <Arrow /></a>
+        <section
+          id="tme-portada"
+          aria-labelledby="portada-titulo"
+          style={{
+            backgroundImage: `linear-gradient(#14141455, transparent 45%, #141414), url("${fondoTaller.src}")`,
+          }}
+        >
+          <div>
+            <div className="tme-logo-portada">
+              <Image
+                src={logoTaller}
+                alt="Todo Mecánica Express"
+                loading="eager"
+                unoptimized
+              />
+            </div>
+            <p className="tme-zona">Barrancas · San Felipe</p>
+            <h1 id="portada-titulo">Tu taller mecánico</h1>
+            <p className="tme-bajada">Consulta por tu vehículo y coordina tu visita.</p>
+            <div className="tme-botones">
+              <span className="tme-contacto-pendiente">Contacto por configurar</span>
+              <a href="#consultas">Ver consultas</a>
             </div>
           </div>
-          <figure className="hero-visual" aria-label="Ilustración automotriz">
-            <div className="visual-label"><span>TODO MECÁNICA EXPRESS</span><span>SAN FELIPE</span></div>
-            <div className="visual-baseline"><span>ILUSTRACIÓN AUTOMOTRIZ</span></div>
-          </figure>
+
+          <style>{`
+            #tme-portada {
+              display: grid;
+              place-items: center;
+              min-height: 78svh;
+              padding: 56px 20px;
+              background: #141414 center / cover no-repeat;
+              color: #faf7ef;
+              text-align: center;
+            }
+            #tme-portada > div { width: min(100%, 700px); }
+            #tme-portada .tme-zona {
+              display: inline-block;
+              margin: 0 0 18px;
+              padding: 5px 12px;
+              border: 1px solid #ffe34d66;
+              border-radius: 999px;
+              background: #141414d9;
+              color: #ffe34d;
+              font-size: .75rem;
+              font-weight: 700;
+              letter-spacing: .1em;
+              text-transform: uppercase;
+            }
+            #tme-portada h1 {
+              margin: 0;
+              font-size: clamp(2.2rem, 5.4vw, 4.75rem);
+              line-height: 1.03;
+              text-wrap: balance;
+            }
+            #tme-portada h1 span { display: block; color: #ffe34d; }
+            #tme-portada .tme-bajada {
+              max-width: 40ch;
+              margin: 20px auto 26px;
+              color: #f0ebe2;
+            }
+            #tme-portada .tme-botones {
+              display: flex;
+              justify-content: center;
+              flex-wrap: wrap;
+              gap: 12px;
+            }
+            #tme-portada .tme-botones a {
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              min-height: 46px;
+              padding: 10px 18px;
+              border: 1px solid #b8b4aa;
+              border-radius: 6px;
+              background: #141414d9;
+              color: #faf7ef;
+              font-weight: 700;
+            }
+            #tme-portada .tme-botones a:first-child {
+              background: #ffe34d;
+              border-color: #ffe34d;
+              color: #141414;
+            }
+            @media (max-width: 600px) {
+              #tme-portada { min-height: 72svh; background-position: 67% center; }
+            }
+            #inicio .tme-menu {
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              flex-wrap: wrap;
+              gap: 8px clamp(12px, 4vw, 52px);
+              min-height: 60px;
+              padding-block: 8px;
+              font-size: .9rem;
+            }
+
+            #tme-portada .tme-logo-portada {
+              width: clamp(200px, 27vw, 292px);
+              aspect-ratio: 4 / 3;
+              margin: 0 auto 12px;
+              overflow: hidden;
+              mix-blend-mode: screen;
+            }
+
+            #tme-portada .tme-logo-portada img {
+              display: block;
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+            }
+
+            #tme-portada h1 { font-size: clamp(1.6rem, 3vw, 2.6rem); }
+            #tme-portada .tme-bajada { margin: 12px auto 22px; }
+            #tme-portada .tme-contacto-pendiente {
+              display: inline-flex;
+              align-items: center;
+              padding: 10px 18px;
+              border: 1px solid #555;
+              border-radius: 6px;
+              background: #242424;
+              color: #c4c4c4;
+              font-weight: 700;
+            }
+          `}</style>
         </section>
 
         <section className="consultations" id="consultas" aria-labelledby="consultas-titulo">
@@ -106,9 +222,21 @@ export default function Home() {
 
       <footer className="site-footer">
         <div className="shell footer-inner">
-          <a className="wordmark" href="#inicio">Todo Mecánica <strong>Express</strong></a>
+          <a href="#inicio">
+            <Image
+              src={logoTaller}
+              alt="Todo Mecánica Express, volver al inicio"
+              width={128}
+              height={128}
+              unoptimized
+            />
+          </a>
           <span>Barrancas, San Felipe</span>
-          <a href={instagram} target="_blank" rel="noopener noreferrer">Instagram <Arrow diagonal /></a>
+          <nav aria-label="Redes sociales del taller" className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <a href={instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://www.facebook.com/p/Todo-MecanicaExpress-100095188005309/" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a href="https://www.tiktok.com/@todomecanicaexpress" target="_blank" rel="noopener noreferrer">TikTok</a>
+          </nav>
         </div>
       </footer>
     </>
