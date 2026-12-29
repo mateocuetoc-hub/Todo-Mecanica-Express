@@ -85,7 +85,7 @@ export default function Home() {
             <h1 id="portada-titulo">Tu taller mecánico</h1>
             <p className="tme-bajada">Consulta por tu vehículo y coordina tu visita.</p>
             <div className="tme-botones">
-              <a href={contactLink()}  target="_blank" rel="noopener noreference">
+              <a href={contactLink()}  target="_blank" rel="noopener noreferrer">
                 {contactLabel}
               </a>
                 
