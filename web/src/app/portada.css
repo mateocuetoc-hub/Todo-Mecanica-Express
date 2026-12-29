@@ -1,0 +1,245 @@
+/* Barra superior */
+.tme-barra {
+  position: relative;
+  z-index: 2;
+  border-bottom: 1px solid var(--line);
+  background: var(--ink);
+}
+
+.tme-contenido {
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 40px);
+}
+
+.tme-barra .tme-contenido {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 72px;
+}
+
+.tme-marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  font-stretch: 108%;
+  line-height: 1.15;
+}
+
+/* El recorte quita el margen negro del archivo del logo. */
+.tme-marca img {
+  width: 68px;
+  height: 48px;
+  object-fit: cover;
+  mix-blend-mode: lighten;
+}
+
+.tme-menu { display: flex; gap: 30px; }
+.tme-menu a { padding-block: 12px; white-space: nowrap; }
+.tme-marca:hover, .tme-menu a:hover { text-decoration: underline; text-underline-offset: 6px; }
+
+/* Portada */
+/* --foto es el ancho de la foto. El texto baja en proporción a ella. */
+.tme-portada {
+  --foto: min(100vw, 460px);
+  overflow: hidden;
+}
+
+.tme-portada .tme-contenido {
+  position: relative;
+  display: grid;
+  gap: 40px clamp(32px, 5vw, 72px);
+  padding-bottom: clamp(48px, 5vw, 72px);
+}
+
+/* Los degradados funden los bordes de la foto con el fondo. */
+.tme-foto {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--foto);
+  max-width: none;
+  height: auto;
+  mask-image: linear-gradient(#000 56%, transparent 96%);
+}
+
+.tme-presentacion {
+  position: relative;
+  min-width: 0;
+  padding-top: calc(var(--foto) * .75);
+}
+
+.tme-presentacion h1 {
+  font-size: clamp(2.125rem, 3.8vw, 3.25rem);
+  font-weight: 600;
+  font-stretch: 114%;
+  line-height: 1.06;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+
+.tme-presentacion p {
+  max-width: 40ch;
+  margin: 16px 0 0;
+  color: #d5d9dc;
+  font-size: 1.1875rem;
+}
+
+.tme-presentacion a {
+  display: inline-block;
+  margin-top: 10px;
+  padding-block: 12px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+/* Formulario */
+.tme-formulario {
+  position: relative;
+  min-width: 0;
+  padding: clamp(20px, 2.3vw, 32px);
+  border: 1px solid #3a4147;
+  border-radius: 10px;
+  background: #22272b;
+}
+
+.tme-grupo { min-width: 0; margin: 0; padding: 0; border: 0; }
+.tme-leyenda { padding: 0; }
+
+.tme-leyenda h2 {
+  font-size: clamp(1.5625rem, 2.2vw, 1.875rem);
+  font-weight: 600;
+  font-stretch: 110%;
+  line-height: 1.15;
+  letter-spacing: -.01em;
+}
+
+.tme-fallas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.tme-falla {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 56px;
+  padding: 8px 12px;
+  border: 1px solid #6a747c;
+  border-radius: 6px;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.tme-falla:hover { border-color: #ffe600; }
+
+/* El control sigue existiendo para el teclado y los lectores de pantalla. */
+.tme-falla input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+
+.tme-falla svg {
+  flex: none;
+  fill: none;
+  stroke: #ffe600;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tme-falla:has(:checked) { border-color: #ffe600; background: #ffe600; color: #000; }
+.tme-falla:has(:checked) svg { stroke: #000; stroke-width: 2.2; }
+
+.tme-datos { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.tme-datos label { flex: 1 1 78px; min-width: 0; font-size: .9375rem; font-weight: 500; }
+.tme-datos label:first-child { flex: 3 1 180px; }
+
+.tme-datos input {
+  display: block;
+  width: 100%;
+  height: 50px;
+  margin-top: 6px;
+  padding-inline: 12px;
+  border: 1px solid #7f888f;
+  border-radius: 6px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 1.0625rem;
+  font-weight: 400;
+}
+
+.tme-mensaje {
+  min-height: 104px;
+  margin: 16px 0 0;
+  padding: 14px 16px;
+  border-radius: 6px;
+  background: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.tme-mensaje span { display: block; color: #aab1b7; font-size: .875rem; }
+
+.tme-enviar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  margin-top: 16px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  background: #ffe600;
+  color: #000;
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.tme-enviar:hover { background: #fff27a; }
+.tme-nota { margin: 12px 0 0; color: #aab1b7; font-size: .875rem; }
+
+.tme-falla:has(:focus-visible),
+.tme-datos input:focus-visible,
+.tme-enviar:focus-visible {
+  outline: 3px solid #8ec5ff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .tme-solo-ancho { display: none; }
+}
+
+@media (max-width: 360px) {
+  .tme-marca { gap: 8px; font-size: .9375rem; }
+  .tme-marca img { width: 54px; }
+}
+
+/* Desde tablet la foto ya no llega al borde derecho y también se funde ahí. */
+@media (min-width: 461px) {
+  .tme-foto {
+    mask-image:
+      linear-gradient(to right, transparent, #000 14%, #000 66%, transparent),
+      linear-gradient(#000 52%, transparent 92%);
+    mask-composite: intersect;
+  }
+}
+
+/* Dos columnas: presentación a la izquierda y formulario a la derecha. */
+@media (min-width: 900px) {
+  .tme-portada { --foto: clamp(410px, 45.4vw, 620px); }
+
+  .tme-portada .tme-contenido {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: end;
+  }
+
+  .tme-foto { left: -27px; }
+  .tme-presentacion { padding-top: calc(var(--foto) * .71); }
+  .tme-formulario { margin-top: clamp(32px, 4vw, 56px); }
+}

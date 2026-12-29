@@ -1,0 +1,173 @@
+/* Base compartida por las secciones bajo la portada */
+.tme-seccion {
+  padding-block: clamp(56px, 6.4vw, 88px);
+  border-top: 1px solid var(--line);
+}
+
+.tme-clara { background: var(--dark); }
+
+.tme-seccion h2 {
+  font-size: clamp(1.75rem, 2.8vw, 2.375rem);
+  font-weight: 600;
+  font-stretch: 112%;
+  line-height: 1.12;
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+
+.tme-seccion h3 { font-weight: 600; line-height: 1.25; }
+
+.tme-dos {
+  display: grid;
+  align-items: center;
+  gap: 36px clamp(32px, 6vw, 80px);
+}
+
+.tme-bajada {
+  max-width: 40ch;
+  margin-top: 16px;
+  color: #d5d9dc;
+  font-size: 1.125rem;
+}
+
+.tme-bajada a {
+  color: #ffe600;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+/* Qué pasa después de escribir */
+.tme-pasos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 32px clamp(20px, 2.4vw, 32px);
+  margin-top: 40px;
+}
+
+.tme-pasos li { padding-top: 20px; border-top: 1px solid #454c53; }
+
+.tme-pasos span {
+  display: block;
+  color: #ffe600;
+  font-size: 1.75rem;
+  font-weight: 600;
+  font-stretch: 112%;
+  line-height: 1;
+}
+
+.tme-pasos h3 { margin-top: 16px; font-size: 1.25rem; }
+.tme-pasos p { max-width: 36ch; margin-top: 8px; color: var(--muted); }
+
+.tme-preguntas {
+  display: grid;
+  gap: 16px clamp(32px, 6vw, 88px);
+  margin-top: clamp(48px, 5vw, 72px);
+}
+
+.tme-preguntas h3 { padding-top: 14px; font-size: 1.5rem; font-stretch: 110%; }
+.tme-preguntas > div { border-bottom: 1px solid #454c53; }
+.tme-preguntas details { border-top: 1px solid #454c53; }
+
+.tme-preguntas summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 60px;
+  font-size: 1.125rem;
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+}
+
+.tme-preguntas summary::-webkit-details-marker { display: none; }
+.tme-preguntas summary::after { content: "+"; color: #ffe600; font-size: 1.5rem; }
+.tme-preguntas details[open] summary::after { content: "–"; }
+.tme-preguntas details p { max-width: 60ch; padding-bottom: 20px; color: var(--muted); }
+
+/* Conoce nuestro trabajo */
+.tme-video {
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 9 / 16;
+  border-radius: 8px;
+  background: #000;
+  object-fit: cover;
+}
+
+/* Cómo llegar */
+.tme-datos-taller { margin-top: 28px; font-size: 1.125rem; }
+
+.tme-datos-taller > div {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  padding-block: 14px;
+  border-top: 1px solid #454c53;
+}
+
+.tme-datos-taller dt { color: #aab1b7; }
+
+.tme-mapa {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  margin-top: 20px;
+  padding-inline: 24px;
+  border-radius: 6px;
+  background: #fff;
+  color: #000;
+  font-weight: 600;
+}
+
+.tme-mapa:hover { background: #e4e7e9; }
+
+.tme-galpon { width: 100%; height: auto; border-radius: 8px; }
+
+/* Pie de página */
+.tme-pie { border-top: 1px solid var(--line); }
+
+.tme-pie .tme-contenido {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 32px;
+  padding-block: 28px;
+}
+
+.tme-pie span { padding-block: 10px; font-weight: 600; }
+.tme-pie nav { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+.tme-pie a { padding-block: 10px; }
+.tme-pie a:hover { text-decoration: underline; text-underline-offset: 6px; }
+
+/* Accesos fijos en celular */
+.tme-accesos {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 10px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid #3a4147;
+  background: var(--ink);
+}
+
+.tme-accesos a {
+  display: grid;
+  place-items: center;
+  min-height: 50px;
+  border: 1px solid #7f888f;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.tme-accesos a:first-child { border-color: #ffe600; background: #ffe600; color: #000; }
+
+@media (min-width: 761px) {
+  .tme-accesos { display: none; }
+  .tme-dos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tme-video { justify-self: center; }
+  .tme-preguntas { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+}
