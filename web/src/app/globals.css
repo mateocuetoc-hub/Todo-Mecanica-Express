@@ -88,12 +88,12 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.8rem); }
 
 /* Estética del taller */
 :root {
-  --paper: #f4f2ee;
-  --ink: #111315;
-  --muted: #c2c3c5;
-  --orange: #ff713c;
-  --line: #36393d;
-  --dark: #191c1f;
+  --paper: #ffffff;
+  --ink: #15181a;
+  --muted: #c1c7cc;
+  --orange: #ffe600;
+  --line: #2c3135;
+  --dark: #1d2124;
 }
 
 body { background: var(--ink); color: var(--paper); }
